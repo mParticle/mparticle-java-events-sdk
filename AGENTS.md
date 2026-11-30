@@ -74,8 +74,9 @@ file for exactly this reason. CI works around it the other way, injecting
   API schema exactly; a mismatch is dropped server-side rather than erroring. Adding a field means
   matching the shape already in that class: a `SERIALIZED_NAME_*` constant, the annotated field, a
   fluent setter, a getter and setter, and entries in `equals`, `hashCode` and `toString`.
-- **Never hand-edit `VERSION` or the README version strings.** The Release - Draft workflow rewrites
-  both in one pass; a new place a version lives has to be taught to that workflow or it goes stale.
+- **Never hand-edit `VERSION` or the README version strings.** The maintainers' release tooling
+  rewrites both in one pass with `scripts/bump-version.sh`; a new place a version lives has to be
+  taught to that script or it goes stale.
 - **`CHANGELOG.md` is the opposite: it must be hand-written.** Release automation only *renames* the
   `## [Unreleased]` heading and never authors entries, so a change with no entry ships an empty
   release note. Add yours under `## [Unreleased]`, creating that heading if it is absent. (Note this
@@ -95,20 +96,10 @@ file for exactly this reason. CI works around it the other way, injecting
 - `main` requires signed commits and linear history, and **squash is the only enabled merge method**
   - so GitHub authors and signs the commit that actually lands, and an unsigned commit on the PR
   branch does not block the merge.
-- **`release/<version>` branches fail the branch-name check by design.** Release - Draft opens its
-  PR from that prefix, which is not in the allow-list. It is red on every release PR and is not a
-  gate; ignore it there.
 
 ## Gotchas
 
-1. **Release - Draft is currently broken on `main`.** The 2.7.0 release consumed the
-   `## [Unreleased]` heading and nothing restored it, so the first `h2` is a version heading. The
-   pinned `keep-a-changelog-new-release` action requires that heading to be a lone link reference
-   and throws `Invalid changelog format` otherwise. Restoring the heading fixes it.
-2. **Generated changelog compare URLs are wrong.** Release - Draft passes the bare `VERSION` as the
-   tag while releases are tagged `v<version>`, so the links it writes point at a tag that does not
-   exist. Pre-existing; do not "fix" a single link by hand.
-3. **A Dependabot `labels:` entry naming a label the repo does not have is silently dropped** *and*
+1. **A Dependabot `labels:` entry naming a label the repo does not have is silently dropped** *and*
    suppresses the default labels, leaving its PRs unlabelled. Create the label first or omit the
    key. Dependabot is otherwise exempt from the branch-name and title checks, which skip
    `dependabot[bot]` outright.

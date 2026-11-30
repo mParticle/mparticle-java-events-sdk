@@ -53,4 +53,4 @@ Add a line describing your change under `## [Unreleased]` in [CHANGELOG.md](CHAN
 
 ## Releases
 
-Releases are automated and run by maintainers — see [AGENTS.md](AGENTS.md#releases). Do not hand-edit `VERSION` or the version strings in `README.md` in a feature PR; the release workflow owns both. `CHANGELOG.md` is the exception — add your `## [Unreleased]` entry as described above.
+Releases are prepared and run by maintainers. Do not hand-edit `VERSION` or the version strings in `README.md` in a feature PR; the release tooling owns both. `CHANGELOG.md` is the exception — add your `## [Unreleased]` entry as described above.
